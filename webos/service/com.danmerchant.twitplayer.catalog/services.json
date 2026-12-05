@@ -1,0 +1,1 @@
+{"id":"com.danmerchant.twitplayer.catalog","description":"Read-only TWiT public catalogue","services":[{"name":"com.danmerchant.twitplayer.catalog","description":"Loads only the public TWiT API catalogue"}]}

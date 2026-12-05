@@ -1,0 +1,17 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const models = require('../app/models');
+const service = require('../service/com.danmerchant.twitplayer.catalog');
+assert.equal(fs.readFileSync(require.resolve('../app/models'),'utf8'), fs.readFileSync(require.resolve('../service/com.danmerchant.twitplayer.catalog/models'),'utf8'));
+const hd = 'https://cdn.twit.tv/example.mp4';
+const low = 'https://cdn.twit.tv/low.mp4';
+const base = {id:'7',label:'Test',video_hd:{mediaUrl:hd},video_large:low,video_small:low};
+assert.deepEqual(models.episode(base).media,[hd,low]);
+assert.deepEqual(models.episode({...base, memberOnly:true}).media,[]);
+assert.deepEqual(models.episode({...base, video_hd:'javascript:alert(1)', video_large:'https://cdn.twit.tv/audio.mp3'}).media,[low]);
+assert.equal(models.response('shows',{count:1,shows:[{id:'7',label:'Show',active:true,coverArt:{url:hd,width:1200,height:1200,derivatives:{'twit_600x600':low,'twit_500x144':hd}}}]}).items[0].art,low);
+assert.throws(()=>models.response('episodes',{}),/Unexpected/);
+service({kind:'../../',page:1},err=>assert.match(err.message,/Invalid/));
+service({kind:'episodes',show:'a&b',page:1},err=>assert.match(err.message,/Invalid/));
+console.log('Media selection, HTTPS-only input, artwork, member-only gate and service parameter tests passed');

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TWiT Player</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><span class="logo">▶</span> TWiT Player</div><nav id="tabs" aria-label="Browse"></nav></header>
+<main id="main" aria-live="polite"></main>
+<section id="player" class="hidden" aria-label="Episode player">
+<video id="video" preload="metadata"></video>
+<div id="controls">
+<h2 id="playing"></h2><p id="play-status" role="status"></p>
+<div id="progress"><div id="progress-fill"></div></div><p id="time">0:00</p>
+<div id="transport"><button id="play-toggle">Play</button><button id="rewind">Back 30s</button><button id="forward">Forward 30s</button><button id="close">Close</button></div>
+</div></section>
+<script src="models.js"></script><script src="snapshot.js"></script><script src="app.js"></script>
+</body></html>
